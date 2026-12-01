@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ b.name }} · Demo chatbot</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="banner" role="alert"><strong>DATOS FICTICIOS.</strong> {{ b.notice }}</div>
+<main class="phone">
+  <header class="wa-header">
+    <div class="avatar">{{ b.name[0] }}</div>
+    <div><div class="title">{{ b.name }}</div><div class="sub">demo · dataset: {{ dataset }} · {{ b.city }}</div></div>
+  </header>
+  <section id="log" class="log" aria-live="polite"></section>
+  <p class="hint">Prueba: <button class="chip" data-q="horario">horario</button>
+    <button class="chip" data-q="quiero una {{ b.booking.request_kind }}">quiero una {{ b.booking.request_kind }}</button>
+    <button class="chip" data-q="hablar con una persona">hablar con una persona</button></p>
+  <form id="form" class="composer" autocomplete="off">
+    <input id="msg" maxlength="4000" placeholder="Escribe un mensaje" aria-label="Mensaje" required>
+    <button type="submit" aria-label="Enviar">➤</button>
+  </form>
+</main>
+<p class="foot"><a href="/inbox">Bandeja de recepción</a> · Simulador sin cuenta de Meta</p>
+<script>window.BIZ = {{ b.name|tojson }};</script>
+<script src="/static/chat.js"></script>
+</body>
+</html>

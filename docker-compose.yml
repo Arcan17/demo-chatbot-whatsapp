@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DEMO_DATASET: ${DEMO_DATASET:-clinica}
+      DATABASE_URL: postgresql://faqbot:faqbot@db:5432/faqbot
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-demo-verify-token}
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      INBOX_PASSWORD: ${INBOX_PASSWORD:-demo-inbox}
+    volumes: ["./data:/srv/data"]
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: faqbot
+      POSTGRES_PASSWORD: faqbot
+      POSTGRES_DB: faqbot
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U faqbot -d faqbot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:

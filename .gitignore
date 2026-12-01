@@ -1,0 +1,10 @@
+.venv
+.env
+__pycache__/
+*.pyc
+data/app.db
+.pytest_cache
+
+# Specs internas (no se publican)
+SPEC.md
+CLAUDE.md

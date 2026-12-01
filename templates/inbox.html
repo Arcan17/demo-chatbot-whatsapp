@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandeja · {{ b.name }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="inbox">
+<div class="banner" role="alert"><strong>DATOS FICTICIOS.</strong> {{ b.notice }}</div>
+<main class="wrap">
+<h1>Bandeja · {{ b.name }}</h1>
+{% if login %}
+  {% if locked %}<p class="err">La bandeja está bloqueada: define INBOX_PASSWORD.</p>{% endif %}
+  {% if blocked %}<p class="err">Demasiados intentos. Espera unos minutos.</p>{% elif error %}<p class="err">Contraseña incorrecta.</p>{% endif %}
+  <form method="post" action="/inbox/login" class="login">
+    <label>Contraseña <input type="password" name="password" required></label>
+    <button>Entrar</button>
+  </form>
+  <p class="small">Demo local: la contraseña por defecto es <code>demo-inbox</code>. Cámbiala en INBOX_PASSWORD.</p>
+{% else %}
+<h2>Derivaciones a humano</h2>
+<table>
+<tr><th>#</th><th>Fecha (Chile)</th><th>Canal</th><th>Motivo</th><th>Estado</th><th>Hilo</th><th></th></tr>
+{% for h in handoffs %}
+<tr>
+  <td>{{ h.id }}</td><td>{{ h.created_at|cl }}</td><td>{{ h.source }}{% if h.phone %} · {{ h.phone }}{% endif %}</td>
+  <td>{{ h.reason }}</td><td class="st" id="st-{{ h.id }}">{{ h.status }}</td>
+  <td class="thread">{% for m in threads[h.id] %}<div class="{{ m.role }}"><b>{{ 'Cliente' if m.role=='user' else 'Bot' }}:</b> {{ m.content[:160] }}</div>{% endfor %}</td>
+  <td><button data-id="{{ h.id }}" data-status="taken">Tomar</button> <button data-id="{{ h.id }}" data-status="closed">Cerrar</button></td>
+</tr>
+{% else %}<tr><td colspan="7">Sin derivaciones.</td></tr>{% endfor %}
+</table>
+<h2>Solicitudes</h2>
+<table>
+<tr><th>#</th><th>Fecha (Chile)</th><th>Canal</th><th>Nombre</th><th>{{ b.booking.type_label|capitalize }}</th><th>Franja</th><th>Estado</th></tr>
+{% for a in appts %}
+<tr><td>{{ a.id }}</td><td>{{ a.created_at|cl }}</td><td>{{ a.source }}{% if a.phone %} · {{ a.phone }}{% endif %}</td>
+<td>{{ a.customer_name }}</td><td>{{ a.booking_type }}</td><td>{{ a.preferred_slot }}</td><td>{{ a.status }}</td></tr>
+{% else %}<tr><td colspan="7">Sin solicitudes.</td></tr>{% endfor %}
+</table>
+<script src="/static/inbox.js"></script>
+{% endif %}
+<p><a href="/">← Volver al simulador</a></p>
+</main>
+</body>
+</html>
