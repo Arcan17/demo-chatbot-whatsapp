@@ -31,15 +31,21 @@ def data_dir() -> Path:
 
 
 def dataset_name() -> str:
+    """Alias conocidos, o cualquier data/<nombre>.md (cliente nuevo = archivo nuevo)."""
     raw = env("DEMO_DATASET", "clinica").lower().replace("-", "_").replace(" ", "_")
-    return DATASET_ALIASES.get(raw, "clinica")
+    if raw in DATASET_ALIASES:
+        return DATASET_ALIASES[raw]
+    if (data_dir() / f"{raw}.md").exists():
+        return raw
+    return "clinica"
 
 
 def faq_path() -> Path:
     raw = env("FAQ_PATH")
     if raw:
         return Path(raw)
-    return data_dir() / DATASET_FILES[dataset_name()]
+    name = dataset_name()
+    return data_dir() / DATASET_FILES.get(name, f"{name}.md")
 
 
 def database_url() -> str:

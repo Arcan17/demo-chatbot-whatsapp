@@ -107,3 +107,13 @@ Railway, Render o Fly.io (plan gratuito): crea un proyecto desde este repo de Gi
 ## Precio de referencia
 
 USD 500–1.200 según alcance (CLP 950 = USD 1, referencial); mantención opcional USD 80–200/mes. API de Meta, LLM y hosting van por cuenta del cliente.
+
+## Cliente nuevo (solo cambia el contenido)
+
+El motor no se toca. Para un negocio nuevo:
+
+1. Copia `data/_template_client.md` a `data/minegocio.md` y reemplaza nombre, horarios, FAQ, tipos de servicio y franjas.
+2. Arranca con `DEMO_DATASET=minegocio` (o `FAQ_PATH=/ruta/al/archivo.md`).
+3. Prueba en el simulador web y revisa `/inbox`.
+
+`tests/test_new_client.py` comprueba que un `.md` nuevo funciona sin editar `app/`.
